@@ -2,7 +2,8 @@
 
 ## Project Overview
 
-A web application to track G3 My Little Pony characters, their hobbies/activities, and their friendships with other ponies.
+A web application to track G3 My Little Pony characters, their hobbies/activities, and
+their friendships with other ponies.
 
 ## Tech Stack
 
@@ -163,6 +164,7 @@ tyler-ponies/
 - PostgreSQL data persists in Docker volume
 - Environment variables in .env file
 - Friendships are bidirectional (if A knows B, then B knows A)
-- Shared activities are distinct from general hobbies (e.g., "getting chocolate shakes together" vs "likes chocolate")
+- Shared activities are distinct from general hobbies (e.g., "getting chocolate shakes
+  together" vs "likes chocolate")
 - Images help distinguish ponies with duplicate names
 - **Using Drizzle ORM** for type-safe database queries - see DRIZZLE.md for details
