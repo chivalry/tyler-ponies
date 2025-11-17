@@ -1,4 +1,4 @@
-# G3 Pony Friendship Tracker
+<!-- # G3 Pony Friendship Tracker -->
 
 ## Project Overview
 
@@ -25,10 +25,11 @@ tyler-ponies/
 
 ### Phase 1: Foundation
 
-- [x] Basic project setup (✓ Complete)
-- [x] Database schema design (✓ Complete)
-- [x] Database migrations/initialization (✓ Complete)
-- [x] Basic CRUD API endpoints (✓ Complete)
+- [ ] Basic project setup
+- [ ] Database schema design
+- [ ] Database migrations/initialization
+- [ ] Basic CRUD API endpoints
+- [ ] Drizzle ORM conversion
 
 ### Phase 2: Core Features
 
@@ -38,6 +39,8 @@ tyler-ponies/
 - [ ] Shared activities between specific ponies
 - [ ] Image upload/storage for ponies
 - [ ] Search and filter ponies
+- [ ] React UI with routing
+- [ ] Docker volume for persistent uploads
 
 ### Phase 3: Enhancement
 
