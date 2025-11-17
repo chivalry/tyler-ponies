@@ -1,2 +1,2 @@
 // Export your models here
-// Example: export * from './User';
+export * from './types';

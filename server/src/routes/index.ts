@@ -1,10 +1,13 @@
 import { Router } from 'express';
+import ponyRoutes from './ponyRoutes';
+import activityRoutes from './activityRoutes';
+import sharedActivityRoutes from './sharedActivityRoutes';
 
 const router = Router();
 
-// Add your routes here
-// Example:
-// router.use('/users', userRoutes);
-// router.use('/posts', postRoutes);
+// Mount route modules
+router.use('/ponies', ponyRoutes);
+router.use('/activities', activityRoutes);
+router.use('/shared-activities', sharedActivityRoutes);
 
 export default router;

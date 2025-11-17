@@ -1,4 +1,6 @@
 import { Pool } from 'pg';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import * as schema from '../db/schema';
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -10,4 +12,8 @@ pool.on('error', (err) => {
   process.exit(-1);
 });
 
+// Create Drizzle instance with schema
+export const db = drizzle(pool, { schema });
+
+// Export pool for direct access if needed
 export { pool };
