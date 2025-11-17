@@ -1,34 +1,37 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
-import { fetchHealthCheck } from './services/api';
+import PonyList from './pages/PonyList';
+import PonyDetail from './pages/PonyDetail';
+import PonyForm from './pages/PonyForm';
+import ActivityList from './pages/ActivityList';
 
 function App() {
-  const [status, setStatus] = useState<string>('Connecting...');
-
-  useEffect(() => {
-    const checkServer = async () => {
-      try {
-        const data = await fetchHealthCheck();
-        setStatus(`Connected: ${data.message}`);
-      } catch (error) {
-        setStatus('Failed to connect to server');
-        console.error('Connection error:', error);
-      }
-    };
-
-    checkServer();
-  }, []);
-
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>Full-Stack Application</h1>
-        <p>React + Express + PostgreSQL</p>
-        <div className="status">
-          <strong>Server Status:</strong> {status}
-        </div>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        <nav className="nav">
+          <h1>G3 Pony Tracker</h1>
+          <ul>
+            <li>
+              <Link to="/">Ponies</Link>
+            </li>
+            <li>
+              <Link to="/activities">Activities</Link>
+            </li>
+          </ul>
+        </nav>
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<PonyList />} />
+            <Route path="/ponies/new" element={<PonyForm />} />
+            <Route path="/ponies/:id" element={<PonyDetail />} />
+            <Route path="/ponies/:id/edit" element={<PonyForm />} />
+            <Route path="/activities" element={<ActivityList />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
 

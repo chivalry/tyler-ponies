@@ -36,3 +36,6 @@ logs/
 # Testing
 coverage/
 .nyc_output/
+
+# Uploads
+server/uploads/
